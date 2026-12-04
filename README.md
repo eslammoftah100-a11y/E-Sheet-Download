@@ -1,2 +1,12 @@
-# E-Sheet-Download
-E-Sheet Android app - direct download
+# E-Sheet — تحميل تطبيق أندرويد
+
+**[⬇️ تحميل أحدث إصدار (APK)](https://github.com/eslammoftah100-a11y/E-Sheet-Download/releases/latest/download/E-Sheet.apk)**
+
+E-Sheet: تطبيق لإنشاء الجداول واستيراد شيتات Excel واستعراضها وفرزها وتصفيتها على الموبايل.
+
+### طريقة التثبيت
+1. اضغط رابط التحميل أعلاه.
+2. افتح الملف بعد اكتمال التنزيل.
+3. إذا طلب الهاتف ذلك، اسمح بالتثبيت من هذا المصدر.
+
+المطوّر: Eslam Moftah
