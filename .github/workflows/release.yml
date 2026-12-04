@@ -2,7 +2,7 @@ name: Publish APK release
 on:
   push:
     branches: [main]
-    paths: ['apk/**', '.github/workflows/release.yml']
+    paths: ['apk/**', 'apk-test/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,11 +17,26 @@ jobs:
         run: |
           VER=$(cat apk/VERSION | tr -d '[:space:]')
           if gh release view "v$VER" >/dev/null 2>&1; then
-            # Re-upload replaces the asset (its download counter starts again from 0)
-            gh release upload "v$VER" apk/E-Sheet.apk --clobber
+            # Public release untouched (to reset its counter, re-upload with --clobber)
+            echo "public release v$VER already published; unchanged"
           else
             gh release create "v$VER" apk/E-Sheet.apk \
               --title "E-Sheet v$VER" \
               --notes "أحدث إصدار من تطبيق E-Sheet لأندرويد." \
               --latest
+          fi
+
+      - name: Test build (pre-release, never "latest")
+        if: hashFiles('apk-test/E-Sheet-test.apk') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TV=$(cat apk-test/VERSION | tr -d '[:space:]')
+          if gh release view "test-v$TV" >/dev/null 2>&1; then
+            gh release upload "test-v$TV" apk-test/E-Sheet-test.apk --clobber
+          else
+            gh release create "test-v$TV" apk-test/E-Sheet-test.apk \
+              --title "E-Sheet v$TV (تجريبي)" \
+              --notes "نسخة تجريبية للمراجعة فقط." \
+              --prerelease --latest=false
           fi
